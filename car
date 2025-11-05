@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Customization Simulator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #111, #222);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #ff0000;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    }
+
+    main {
+      padding: 40px;
+    }
+
+    img {
+      width: 60%;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(255,255,255,0.1);
+      transition: 0.4s ease;
+    }
+
+    select {
+      padding: 10px;
+      margin: 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .description {
+      font-size: 18px;
+      margin-top: 20px;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <header>🏎️ Car Customization Simulator</header>
+  <main>
+    <h2>Choose Your Upgrade:</h2>
+    <select id="upgradeSelect">
+      <option value="">-- Select an Upgrade --</option>
+      <option value="turbo">Turbocharger</option>
+      <option value="widebody">Widebody Kit</option>
+      <option value="supercharger">Supercharger</option>
+    </select>
+
+    <div id="carImageContainer">
+      <img id="carImage" src="https://i.imgur.com/6K8gk5Q.png" alt="Car">
+    </div>
+
+    <div class="description" id="description">
+      Select an upgrade to see what it does!
+    </div>
+  </main>
+
+  <script>
+    const select = document.getElementById('upgradeSelect');
+    const description = document.getElementById('description');
+    const carImage = document.getElementById('carImage');
+
+    select.addEventListener('change', () => {
+      const choice = select.value;
+
+      if (choice === 'turbo') {
+        description.textContent = "💨 Turbocharger: Increases engine power by forcing more air into the combustion chamber — huge boost in acceleration!";
+        carImage.src = "https://i.imgur.com/AtnGzD2.png";
+      } else if (choice === 'widebody') {
+        description.textContent = "🏁 Widebody Kit: Extends the car's stance for a more aggressive look and better stability at high speeds.";
+        carImage.src = "https://i.imgur.com/Mxw3XXe.png";
+      } else if (choice === 'supercharger') {
+        description.textContent = "⚡ Supercharger: Instantly increases power by compressing air directly into the engine — no turbo lag!";
+        carImage.src = "https://i.imgur.com/VOLhZ7s.png";
+      } else {
+        description.textContent = "Select an upgrade to see what it does!";
+        carImage.src = "https://i.imgur.com/6K8gk5Q.png";
+      }
+    });
+  </script>
+</body>
+</html>
